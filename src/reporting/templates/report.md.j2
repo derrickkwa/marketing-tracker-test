@@ -1,0 +1,253 @@
+# Heather's Heroes - Weekly Market Tracker
+**Week of {{ snapshot.week_start.strftime('%B %d, %Y') }}**
+*Generated: {{ generated_at.strftime('%Y-%m-%d %H:%M:%S') }}*
+
+---
+
+## Executive Summary
+
+{% if actionable_insights %}
+### 🎯 Top Action Items This Week
+{% for insight in actionable_insights[:5] %}
+{{ loop.index }}. **{{ insight.title }}** {{ insight.priority|priority_badge }}
+   - {{ insight.description }}
+{% endfor %}
+{% else %}
+No high-priority actions identified this week. Continue monitoring trends.
+{% endif %}
+
+---
+
+## Section 1: Market Pulse 📊
+
+{% if analysis.market_pulse %}
+### Category Demand: {{ analysis.market_pulse.category_demand.status|upper }}
+
+{% if analysis.market_pulse.market_direction %}
+**Overall Market Direction:** {{ analysis.market_pulse.market_direction|upper }} {{ analysis.market_pulse.market_direction|trend_emoji }}
+{% endif %}
+
+{% if analysis.market_pulse.rising_keywords %}
+### 📈 Rising Keywords
+{% for kw in analysis.market_pulse.rising_keywords %}
+- **{{ kw.keyword }}** ({{ kw.category }})
+  - Change: +{{ kw.change|format_percentage }}
+  - Current Interest: {{ kw.current_interest|format_number }}
+{% endfor %}
+{% endif %}
+
+{% if analysis.market_pulse.falling_keywords %}
+### 📉 Falling Keywords
+{% for kw in analysis.market_pulse.falling_keywords %}
+- **{{ kw.keyword }}** ({{ kw.category }})
+  - Change: {{ kw.change|format_percentage }}
+  - Current Interest: {{ kw.current_interest|format_number }}
+{% endfor %}
+{% endif %}
+
+### Key Insights
+{% for insight in insights_by_category.market_pulse %}
+- {{ insight.priority|priority_badge }} **{{ insight.title }}**
+  {{ insight.description }}
+{% endfor %}
+
+{% else %}
+*No market pulse data available for this week.*
+{% endif %}
+
+---
+
+## Section 2: Share of Search 🔍
+
+{% if analysis.competition and analysis.competition.share_of_search %}
+{% set sos = analysis.competition.share_of_search %}
+
+{% if sos.status == 'calculated' %}
+### Your Share of Search: {{ sos.brand_sos|format_percentage }}
+
+#### Competitor Share of Search
+{% for comp_name, comp_sos in sos.competitors.items() %}
+- **{{ comp_name }}**: {{ comp_sos|format_percentage }}
+{% endfor %}
+
+**Analysis:**
+{% if sos.brand_sos > 30 %}
+✅ Strong market position - you're leading in search demand.
+{% elif sos.brand_sos > 15 %}
+⚠️ Moderate market position - room to grow share.
+{% else %}
+🔴 Low market position - competitors are capturing most search demand.
+{% endif %}
+
+{% else %}
+*Insufficient data to calculate Share of Search this week.*
+{% endif %}
+
+{% else %}
+*No Share of Search data available.*
+{% endif %}
+
+---
+
+## Section 3: Competition Check-In 🏁
+
+{% if analysis.competition %}
+
+{% if analysis.competition.competitor_activity %}
+### Competitor Activity
+{% for comp in analysis.competition.competitor_activity %}
+#### {{ comp.competitor }}
+- Active Ads: {{ comp.active_ads }}
+- New Ads This Week: {{ comp.new_ads }}
+{% if comp.has_promotion %}
+- 🎁 **Running Promotion**
+{% endif %}
+- Social Mentions: {{ comp.social_mentions }}
+{% if comp.notable_changes %}
+- Notable Changes:
+{% for change in comp.notable_changes %}
+  - {{ change }}
+{% endfor %}
+{% endif %}
+{% endfor %}
+{% endif %}
+
+### Competitive Insights
+{% for insight in insights_by_category.competition %}
+- {{ insight.priority|priority_badge }} **{{ insight.title }}**
+  {{ insight.description }}
+{% endfor %}
+
+{% else %}
+*No competition data available.*
+{% endif %}
+
+---
+
+## Section 4: Social Sentiment Signals 💬
+
+{% if analysis.social_sentiment and analysis.social_sentiment.status == 'analyzed' %}
+
+### Platform Activity
+
+{% if analysis.social_sentiment.reddit %}
+#### Reddit
+- Total Mentions: {{ analysis.social_sentiment.reddit.total_mentions|format_number }}
+{% if analysis.social_sentiment.reddit.top_keywords %}
+- Top Keywords:
+{% for keyword, count in analysis.social_sentiment.reddit.top_keywords[:3] %}
+  - {{ keyword }}: {{ count }} mentions
+{% endfor %}
+{% endif %}
+{% endif %}
+
+{% if analysis.social_sentiment.youtube %}
+#### YouTube
+- Total Videos: {{ analysis.social_sentiment.youtube.total_mentions|format_number }}
+{% if analysis.social_sentiment.youtube.top_keywords %}
+- Top Search Terms:
+{% for keyword, count in analysis.social_sentiment.youtube.top_keywords[:3] %}
+  - {{ keyword }}: {{ count }} videos
+{% endfor %}
+{% endif %}
+{% endif %}
+
+### Sentiment Analysis
+{% if analysis.social_sentiment.sentiment and analysis.social_sentiment.sentiment.total_analyzed %}
+{% set sentiment = analysis.social_sentiment.sentiment %}
+- **Overall Sentiment:** {{ sentiment.overall_sentiment|upper }}
+- Positive: {{ sentiment.positive_percentage|format_percentage }}
+- Negative: {{ sentiment.negative_percentage|format_percentage }}
+- Neutral: {{ sentiment.neutral_percentage|format_percentage }}
+{% endif %}
+
+### Social Insights
+{% for insight in insights_by_category.social_sentiment %}
+- {{ insight.priority|priority_badge }} **{{ insight.title }}**
+  {{ insight.description }}
+{% endfor %}
+
+{% else %}
+*No social sentiment data available.*
+{% endif %}
+
+---
+
+## Section 5: Category Micro-Shifts 🔬
+
+{% if analysis.market_signals and analysis.market_signals.status == 'analyzed' %}
+
+{% if analysis.market_signals.significant_changes %}
+### Significant Market Shifts
+{% for change in analysis.market_signals.significant_changes %}
+- **{{ change.name }}** ({{ change.type }})
+  - Change: {{ change.change|format_percentage }} {{ change.direction|trend_emoji }}
+  - Interest Score: {{ change.interest_score|format_number }}
+{% endfor %}
+{% endif %}
+
+### Signal Breakdown
+
+{% if analysis.market_signals.ideology_signals %}
+#### Training Ideology Trends
+{% for signal in analysis.market_signals.ideology_signals[:5] %}
+- {{ signal.name }}: {{ signal.interest_score|format_number }} ({{ signal.change|format_percentage }} {{ signal.trend|trend_emoji }})
+{% endfor %}
+{% endif %}
+
+{% if analysis.market_signals.behavior_signals %}
+#### Behavior/Problem Trends
+{% for signal in analysis.market_signals.behavior_signals[:5] %}
+- {{ signal.name }}: {{ signal.interest_score|format_number }} ({{ signal.change|format_percentage }} {{ signal.trend|trend_emoji }})
+{% endfor %}
+{% endif %}
+
+### Market Signal Insights
+{% for insight in insights_by_category.market_signals %}
+- {{ insight.priority|priority_badge }} **{{ insight.title }}**
+  {{ insight.description }}
+{% endfor %}
+
+{% else %}
+*No market signal data available.*
+{% endif %}
+
+---
+
+## Section 6: Actionable Recommendations 🎯
+
+### This Week's Action Plan
+
+{% if actionable_insights %}
+{% for insight in actionable_insights %}
+#### {{ loop.index }}. {{ insight.title }} {{ insight.priority|priority_badge }}
+
+**Context:** {{ insight.description }}
+
+**Recommended Actions:**
+{% if insight.suggested_actions %}
+{% for action in insight.suggested_actions %}
+- [ ] {{ action }}
+{% endfor %}
+{% endif %}
+
+---
+{% endfor %}
+{% else %}
+No specific actions required this week. Continue current strategy and monitor next week's data.
+{% endif %}
+
+---
+
+## Summary & Next Steps
+
+### What to Monitor Next Week
+1. Track the implementation of recommended actions
+2. Watch for continued trends in rising/falling keywords
+3. Monitor competitor response to any market changes
+4. Continue collecting social sentiment data
+
+---
+
+*This report was automatically generated by the Heather's Heroes Market Tracker.*
+*For questions or issues, review the configuration and data collection settings.*

@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heather's Heroes - Weekly Market Tracker</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        header {
+            border-bottom: 3px solid #2c3e50;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .meta {
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+
+        h2 {
+            color: #2c3e50;
+            font-size: 1.8em;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #ecf0f1;
+        }
+
+        h3 {
+            color: #34495e;
+            font-size: 1.3em;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        .executive-summary {
+            background-color: #ecf0f1;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 30px;
+        }
+
+        .insight {
+            margin-bottom: 20px;
+            padding: 15px;
+            border-left: 4px solid #3498db;
+            background-color: #f8f9fa;
+        }
+
+        .insight.high {
+            border-left-color: #e74c3c;
+        }
+
+        .insight.medium {
+            border-left-color: #f39c12;
+        }
+
+        .insight.low {
+            border-left-color: #2ecc71;
+        }
+
+        .insight-title {
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .insight-description {
+            margin-bottom: 10px;
+        }
+
+        .actions {
+            margin-left: 20px;
+        }
+
+        .actions li {
+            margin-bottom: 5px;
+        }
+
+        .metric {
+            display: inline-block;
+            margin: 10px 20px 10px 0;
+        }
+
+        .metric-label {
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+
+        .metric-value {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .competitor-card {
+            background-color: #f8f9fa;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+        }
+
+        .competitor-name {
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        .badge.high {
+            background-color: #e74c3c;
+            color: white;
+        }
+
+        .badge.medium {
+            background-color: #f39c12;
+            color: white;
+        }
+
+        .badge.low {
+            background-color: #2ecc71;
+            color: white;
+        }
+
+        .status-positive {
+            color: #2ecc71;
+        }
+
+        .status-negative {
+            color: #e74c3c;
+        }
+
+        .status-neutral {
+            color: #95a5a6;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        th {
+            background-color: #34495e;
+            color: white;
+            font-weight: bold;
+        }
+
+        tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        footer {
+            margin-top: 60px;
+            padding-top: 20px;
+            border-top: 2px solid #ecf0f1;
+            color: #7f8c8d;
+            font-size: 0.9em;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Heather's Heroes - Weekly Market Tracker</h1>
+            <div class="meta">
+                <strong>Week of:</strong> {{ snapshot.week_start.strftime('%B %d, %Y') }}<br>
+                <strong>Generated:</strong> {{ generated_at.strftime('%Y-%m-%d %H:%M:%S') }}
+            </div>
+        </header>
+
+        <div class="executive-summary">
+            <h2>Executive Summary</h2>
+            {% if actionable_insights %}
+            <h3>🎯 Top Action Items This Week</h3>
+            <ol>
+                {% for insight in actionable_insights[:5] %}
+                <li><strong>{{ insight.title }}</strong> <span class="badge {{ insight.priority }}">{{ insight.priority }}</span><br>
+                    {{ insight.description }}
+                </li>
+                {% endfor %}
+            </ol>
+            {% else %}
+            <p>No high-priority actions identified this week. Continue monitoring trends.</p>
+            {% endif %}
+        </div>
+
+        <div class="section">
+            <h2>📊 Section 1: Market Pulse</h2>
+            {% if analysis.market_pulse %}
+                <div class="metric">
+                    <div class="metric-label">Market Direction</div>
+                    <div class="metric-value">{{ analysis.market_pulse.market_direction|upper }}</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">Category Demand</div>
+                    <div class="metric-value">{{ analysis.market_pulse.category_demand.status|upper }}</div>
+                </div>
+
+                {% if analysis.market_pulse.rising_keywords %}
+                <h3>📈 Rising Keywords</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Keyword</th>
+                            <th>Category</th>
+                            <th>Change</th>
+                            <th>Interest Score</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for kw in analysis.market_pulse.rising_keywords %}
+                        <tr>
+                            <td><strong>{{ kw.keyword }}</strong></td>
+                            <td>{{ kw.category }}</td>
+                            <td class="status-positive">+{{ kw.change|format_percentage }}</td>
+                            <td>{{ kw.current_interest|format_number }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% endif %}
+            {% else %}
+                <p>No market pulse data available for this week.</p>
+            {% endif %}
+        </div>
+
+        <div class="section">
+            <h2>🔍 Section 2: Share of Search</h2>
+            {% if analysis.competition and analysis.competition.share_of_search %}
+                {% set sos = analysis.competition.share_of_search %}
+                {% if sos.status == 'calculated' %}
+                <div class="metric">
+                    <div class="metric-label">Your Share of Search</div>
+                    <div class="metric-value">{{ sos.brand_sos|format_percentage }}</div>
+                </div>
+
+                <h3>Competitor Share of Search</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Competitor</th>
+                            <th>Share of Search</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for comp_name, comp_sos in sos.competitors.items() %}
+                        <tr>
+                            <td><strong>{{ comp_name }}</strong></td>
+                            <td>{{ comp_sos|format_percentage }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% endif %}
+            {% endif %}
+        </div>
+
+        <div class="section">
+            <h2>🏁 Section 3: Competition Check-In</h2>
+            {% if analysis.competition and analysis.competition.competitor_activity %}
+                {% for comp in analysis.competition.competitor_activity %}
+                <div class="competitor-card">
+                    <div class="competitor-name">{{ comp.competitor }}</div>
+                    <p>
+                        <strong>Active Ads:</strong> {{ comp.active_ads }} |
+                        <strong>New Ads:</strong> {{ comp.new_ads }} |
+                        <strong>Social Mentions:</strong> {{ comp.social_mentions }}
+                        {% if comp.has_promotion %}
+                        <span class="badge high">PROMOTION</span>
+                        {% endif %}
+                    </p>
+                </div>
+                {% endfor %}
+            {% endif %}
+
+            <h3>Key Competitive Insights</h3>
+            {% for insight in insights_by_category.competition %}
+            <div class="insight {{ insight.priority }}">
+                <div class="insight-title">{{ insight.title }} <span class="badge {{ insight.priority }}">{{ insight.priority }}</span></div>
+                <div class="insight-description">{{ insight.description }}</div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="section">
+            <h2>💬 Section 4: Social Sentiment</h2>
+            {% if analysis.social_sentiment and analysis.social_sentiment.status == 'analyzed' %}
+                {% if analysis.social_sentiment.sentiment %}
+                <div class="metric">
+                    <div class="metric-label">Overall Sentiment</div>
+                    <div class="metric-value">{{ analysis.social_sentiment.sentiment.overall_sentiment|upper }}</div>
+                </div>
+                {% endif %}
+            {% endif %}
+        </div>
+
+        <div class="section">
+            <h2>🎯 Section 6: Actionable Recommendations</h2>
+            {% if actionable_insights %}
+                {% for insight in actionable_insights %}
+                <div class="insight {{ insight.priority }}">
+                    <div class="insight-title">{{ loop.index }}. {{ insight.title }} <span class="badge {{ insight.priority }}">{{ insight.priority }}</span></div>
+                    <div class="insight-description">{{ insight.description }}</div>
+                    {% if insight.suggested_actions %}
+                    <div class="actions">
+                        <strong>Recommended Actions:</strong>
+                        <ul>
+                            {% for action in insight.suggested_actions %}
+                            <li>{{ action }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            {% else %}
+                <p>No specific actions required this week.</p>
+            {% endif %}
+        </div>
+
+        <footer>
+            <p>This report was automatically generated by the Heather's Heroes Market Tracker.</p>
+        </footer>
+    </div>
+</body>
+</html>

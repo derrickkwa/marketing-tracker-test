@@ -1,0 +1,96 @@
+# Heather's Heroes Market Tracker Configuration
+
+# Your brand information
+brand:
+  name: "Heather's Heroes"
+  keywords:
+    - "heathers heroes"
+    - "heather's heroes"
+
+# Competitor tracking
+competitors:
+  - name: "Blue-9"
+    aliases: ["blue 9", "balance harness"]
+  - name: "Halti"
+    aliases: ["halti harness", "halti headcollar"]
+  - name: "Gentle Leader"
+    aliases: ["gentle leader headcollar"]
+  - name: "Mendota"
+    aliases: ["mendota slip lead"]
+  - name: "PetSafe Easy Walk"
+    aliases: ["petsafe", "easy walk harness", "easy walk"]
+
+# Keywords to track across different categories
+keywords:
+  # Core category keywords
+  category:
+    - "no pull harness"
+    - "dog training tools"
+    - "slip lead"
+    - "loose leash walking"
+    - "reactive dog help"
+    - "dog harness"
+    - "no pull dog leash"
+    - "dog training collar"
+    - "anti pull harness"
+
+  # Problem keywords
+  problems:
+    - "dog pulling"
+    - "dog pulling on leash"
+    - "reactive dog"
+    - "dog won't stop pulling"
+    - "leash pulling solutions"
+    - "overexcited dog on walks"
+
+  # Solution keywords
+  solutions:
+    - "how to stop dog pulling"
+    - "loose leash training"
+    - "teach dog not to pull"
+    - "calm dog on walks"
+
+  # Training ideology keywords
+  training_ideologies:
+    - "balanced training"
+    - "positive reinforcement"
+    - "force free training"
+    - "correction based training"
+    - "gentle dog training"
+
+# Data sources - enable/disable as needed
+data_sources:
+  google_trends:
+    enabled: true
+    geo: "US"  # Geographic location for trends
+    timeframe: "today 3-m"  # Default timeframe
+
+  reddit:
+    enabled: true
+    subreddits:
+      - "dogs"
+      - "Dogtraining"
+      - "reactivedogs"
+      - "puppy101"
+      - "OpenDogTraining"
+    lookback_days: 7
+
+  youtube:
+    enabled: true
+    lookback_days: 7
+    max_results_per_query: 50
+
+  meta_ad_library:
+    enabled: false  # Requires manual data collection
+    note: "Meta Ad Library requires manual export or browser automation"
+
+# Storage configuration
+storage:
+  database_path: "data/market_tracker.db"
+  reports_dir: "reports"
+
+# Analysis settings
+analysis:
+  lookback_weeks: 3  # How many weeks back to compare
+  significance_threshold: 10.0  # Percentage change to flag as significant
+  moving_average_window: 3  # Weeks for moving average
