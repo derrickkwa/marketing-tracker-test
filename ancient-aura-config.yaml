@@ -1,0 +1,153 @@
+# Your brand information
+brand:
+  name: "Ancient Aura Jewelry"
+  keywords:
+    # Brand name variations
+    - "ancient aura jewelry"
+    - "ancientaurajewelry"
+    - "ancient aura"
+    # Product/platform terms
+    - "ancient aura ankh"
+    - "ancient aura buddha chain"
+    - "ancient aura crystal jewelry"
+
+# Competitor tracking
+competitors:
+  - name: "The Gold Gods"
+    aliases:
+      # Brand variations
+      - "gold gods"
+      - "goldgods"
+      - "gold gods jewelry"
+      # Specific products
+      - "gold gods chains"
+      - "gold gods pendants"
+
+  - name: "Saint Midas"
+    aliases:
+      - "saint midas"
+      - "saintmidas"
+      - "saint midas jewelry"
+      - "saint midas chains"
+
+  - name: "GLD Shop"
+    aliases:
+      - "gld shop"
+      - "gldshop"
+      - "gld jewelry"
+      - "shop gld"
+
+  - name: "Jaxxon"
+    aliases:
+      - "jaxxon jewelry"
+      - "jaxxon chains"
+      - "jaxxon gold"
+
+  - name: "Melanin Jewelers"
+    aliases:
+      - "melanin jewelers"
+      - "melanin jewelry"
+      - "melaninjewelers"
+
+  - name: "Energy Muse"
+    aliases:
+      - "energy muse"
+      - "energymuse"
+      - "energy muse jewelry"
+      - "energy muse crystals"
+
+  - name: "Third Eye Pinecones"
+    aliases:
+      - "third eye pinecones"
+      - "thirdeyepinecones"
+      - "third eye jewelry"
+
+# =============================================================================
+# CATEGORY DEMAND - Market Sizing Keywords
+# =============================================================================
+# These keywords measure total addressable market size and growth.
+# Generic product/problem terms that aren't brand-specific.
+
+keywords:
+  # Core product category keywords
+  category:
+    - "african spiritual jewelry"
+    - "ankh jewelry"
+    - "spiritual gold jewelry"
+    - "cultural jewelry"
+    - "spiritual pendant necklace"
+    - "crystal healing jewelry"
+    - "african spirituality accessories"
+    - "black owned jewelry"
+    - "afrocentric jewelry"
+    - "spiritual symbol jewelry"
+    - "metaphysical jewelry"
+    - "chakra jewelry"
+    - "egyptian jewelry"
+    - "spiritual fashion jewelry"
+    - "cultural symbol necklaces"
+    - "buddha pendant"
+    - "hamsa jewelry"
+    - "evil eye jewelry"
+    - "mens spiritual jewelry"
+    - "gold plated spiritual jewelry"
+    - "african heritage jewelry"
+    - "kemetic jewelry"
+    - "conscious jewelry"
+    - "meditation jewelry"
+
+  # Problem-aware searches (customers looking for solutions)
+  problems:
+    - "gold jewelry turns skin green"
+    - "spiritual jewelry too expensive"
+    - "cheap gold plating peeling"
+    - "cultural jewelry not authentic"
+    - "cant find african spiritual jewelry"
+    - "jewelry fades after weeks"
+    - "cultural appropriation jewelry"
+    - "overpriced spiritual jewelry"
+    - "ankh necklace poor quality"
+    - "spiritual jewelry for black people"
+    - "mens spiritual jewelry limited options"
+    - "spiritual jewelry lacks meaning"
+    - "gold jewelry allergic reaction"
+    - "fake gold jewelry problems"
+    - "spiritual jewelry from china"
+    - "cultural jewelry mass produced"
+    - "jewelry warranty issues"
+    - "gold plating doesnt last"
+    - "spiritual symbols on cheap jewelry"
+    - "cant support black owned jewelers"
+
+  # Solution-aware searches (know they need quality spiritual jewelry)
+  solutions:
+    - "best african spiritual jewelry"
+    - "quality gold plated jewelry"
+    - "black owned jewelry brands"
+    - "affordable spiritual jewelry"
+    - "18k gold plated jewelry"
+    - "pvd gold plating jewelry"
+    - "spiritual jewelry with warranty"
+    - "authentic cultural jewelry"
+    - "african american jewelry designers"
+    - "spiritual jewelry for men"
+    - "long lasting gold plated jewelry"
+    - "hypoallergenic spiritual jewelry"
+    - "ethical spiritual jewelry"
+    - "cultural jewelry black owned"
+    - "african spirituality accessories"
+    - "spiritual jewelry free shipping"
+    - "ankh necklace black owned"
+    - "conscious black jewelry brands"
+    - "quality crystal jewelry"
+    - "mens ankh jewelry"
+    - "spiritual jewelry money back guarantee"
+    - "african jewelry online"
+    - "kemetic jewelry authentic"
+    - "meditation jewelry quality"
+    - "chakra jewelry durable"
+    - "cultural symbol jewelry genuine"
+    - "spiritual jewelry under 100"
+    - "black owned crystal jewelry"
+    - "spiritual fashion accessories"
+    - "egyptian jewelry authentic"
